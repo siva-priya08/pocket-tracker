@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+      
+      <p id="currentTime"></p>
+      <script src="script.js"></script>
+  </body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pocket Tracker</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: #f0f0f0;
+    }
+    header {
+      text-align: center;
+      padding: 1rem;
+      background: #1f1f1f;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+      color: #a5d6a7;
+    }
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 1rem;
+    }
+    .card {
+      background: #1e1e2f;
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    .card h2 {
+      margin: 0 0 1rem 0;
+      font-size: 1.3rem;
+      color: #ffcc80;
+    }
+    input, select, button, textarea {
+      padding: 0.6rem;
+      border-radius: 8px;
+      border: none;
+      margin: 0.4rem 0;
+      width: 100%;
+    }
+    button {
+      background: #81c784;
+      color: #121212;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #66bb6a;
+    }
+    .charts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-around;
+    }
+    .chart-box {
+      flex: 1 1 300px;
+      padding: 1rem;
+      background: #2e2e40;
+      border-radius: 12px;
+    }
+    .tips {
+      font-size: 0.9rem;
+      color: #bdbdbd;
+    }
+    @media (max-width: 600px) {
+      .charts {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Pocket Tracker</h1>
+    <p>Track expenses, set goals, and save smarter</p>
+  </header>
+  
+  <div class="container">
+
+    <!-- Quick Add Expense -->
+    <div class="card">
+      <h2>Quick Add Expense</h2>
+      <form id="expense-form">
+        <input type="number" id="amount" placeholder="Amount (₹)" required />
+        <select id="category">
+          <option value="food">Food</option>
+          <option value="transport">Transport</option>
+          <option value="study">Study Materials</option>
+          <option value="entertainment">Entertainment</option>
+          <option value="other">Other</option>
+        </select>
+        <textarea id="note" placeholder="Optional note..."></textarea>
+        <button type="submit">Add Expense</button>
+      </form>
+    </div>
+
+    <!-- Budget Goals -->
+    <div class="card">
+      <h2>Budget Goals</h2>
+      <p>Set weekly/monthly limits per category. (future settings here)</p>
+    </div>
+
+    <!-- Charts -->
+    <div class="card">
+      <h2>Spending Overview</h2>
+      <div class="charts">
+        <div class="chart-box">
+          <canvas id="pieChart"></canvas>
+        </div>
+        <div class="chart-box">
+          <canvas id="barChart"></canvas>
+        </div>
+        <div class="chart-box">
+          <canvas id="lineChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tips Section -->
+    <div class="card">
+      <h2>Daily Tip</h2>
+      <p class="tips" id="daily-tip">"Save 10% of your pocket money before spending!"</p>
+    </div>
+    
+    <!-- Gamification Section -->
+    <div class="card">
+      <h2>Budget Streaks & Challenges</h2>
+      <p>🔥 Current streak: <span id="streak">3 days</span></p>
+      <p>🎯 Challenge: Spend under ₹200 on snacks this week!</p>
+    </div>
+
+    <!-- Export Options -->
+    <div class="card">
+      <h2>Reports</h2>
+      <button id="exportCSV">Download CSV</button>
+      <button id="exportPDF">Download PDF</button>
+    </div>
+
+  </div>
+
+  <!-- Scripts for charts (Chart.js) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    // Example: Pie chart for categories
+    const ctx1 = document.getElementById('pieChart');
+    new Chart(ctx1, {
+      type: 'pie',
+      data: {
+        labels: ['Food', 'Transport', 'Study', 'Entertainment', 'Other'],
+        datasets: [{
+          data: [500, 200, 300, 400, 100],
+          backgroundColor: ['#81c784','#64b5f6','#ffb74d','#e57373','#ba68c8']
+        }]
+      }
+    });
+
+    // Example: Bar chart
+    const ctx2 = document.getElementById('barChart');
+    new Chart(ctx2, {
+      type: 'bar',
+      data: {
+        labels: ['Food', 'Transport', 'Study', 'Entertainment', 'Other'],
+        datasets: [{
+          label: 'Spending (₹)',
+          data: [500, 200, 300, 400, 100],
+          backgroundColor: '#64b5f6'
+        }]
+      }
+    });
+
+    // Example: Line chart
+    const ctx3 = document.getElementById('lineChart');
+    new Chart(ctx3, {
+      type: 'line',
+      data: {
+        labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+        datasets: [{
+          label: 'Daily Expenses',
+          data: [120,150,100,80,200,90,50],
+          borderColor: '#ffcc80',
+          fill: false
+        }]
+      }
+    });
+  </script>
+</body>
+</html>
